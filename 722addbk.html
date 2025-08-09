@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>建構722偉大的通訊錄</title>
+    <!-- 使用 Tailwind CSS 加速開發，讓介面更美觀 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 使用 Google Fonts 的 Inter 字體 */
+        body {
+            font-family: 'Inter', sans-serif;
+            /* 繽紛的漸層背景 */
+            background: linear-gradient(135deg, #fce38a, #ff99e8, #99ffeb);
+            background-size: 400% 400%;
+            animation: gradient-animation 15s ease infinite;
+        }
+
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 自定義滾動條樣式 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e0e7f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a3a3a3;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #737373;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container mx-auto p-4 md:p-8">
+        <!-- 主容器，增加了更強的圓角和多彩陰影 -->
+        <div class="max-w-2xl mx-auto bg-white bg-opacity-90 rounded-3xl p-6 md:p-8 transform transition-all duration-300 hover:scale-[1.01] shadow-[0_20px_50px_rgba(255,153,232,0.7)]">
+            <!-- 更新後的網頁標題和副標題，加入了表情符號 -->
+            <h1 class="text-3xl md:text-4xl font-extrabold text-center text-gray-800 mb-2">
+                建構722偉大的通訊錄 ✨
+            </h1>
+            <p class="text-center text-gray-600 mb-8 text-lg font-semibold">
+                南豹哥，北浩能！誠摯拜託大家！ 🙏
+            </p>
+
+            <!-- 表單區塊，欄位邊角更圓潤 -->
+            <form id="contactForm" class="space-y-4">
+                <!-- 姓名 -->
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-700">姓名</label>
+                    <input type="text" id="name" name="name" required class="mt-1 block w-full px-4 py-2.5 border border-gray-200 rounded-lg shadow-sm focus:outline-none focus:ring-4 focus:ring-pink-300 focus:border-pink-300 sm:text-sm transition duration-200">
+                </div>
+
+                <!-- 學號 -->
+                <div>
+                    <label for="studentId" class="block text-sm font-medium text-gray-700">學號</label>
+                    <input type="text" id="studentId" name="studentId" required class="mt-1 block w-full px-4 py-2.5 border border-gray-200 rounded-lg shadow-sm focus:outline-none focus:ring-4 focus:ring-pink-300 focus:border-pink-300 sm:text-sm transition duration-200">
+                </div>
+
+                <!-- 執業場所 -->
+                <div>
+                    <label for="workplace" class="block text-sm font-medium text-gray-700">執業場所</label>
+                    <input type="text" id="workplace" name="workplace" required class="mt-1 block w-full px-4 py-2.5 border border-gray-200 rounded-lg shadow-sm focus:outline-none focus:ring-4 focus:ring-pink-300 focus:border-pink-300 sm:text-sm transition duration-200">
+                </div>
+
+                <!-- 聯絡地址區塊 -->
+                <div>
+                    <label for="city" class="block text-sm font-medium text-gray-700">聯絡地址 (選填)</label>
+                    <div class="mt-1 grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- 縣市別下拉選單 -->
+                        <select id="city" class="block w-full px-4 py-2.5 border border-gray-200 rounded-lg shadow-sm focus:outline-none focus:ring-4 focus:ring-pink-300 focus:border-pink-300 sm:text-sm transition duration-200">
+                            <option value="">請選擇縣市</option>
+                        </select>
+                        <!-- 區別下拉選單 -->
+                        <select id="district" class="block w-full px-4 py-2.5 border border-gray-200 rounded-lg shadow-sm focus:outline-none focus:ring-4 focus:ring-pink-300 focus:border-pink-300 sm:text-sm transition duration-200">
+                            <option value="">請選擇區域</option>
+                        </select>
+                    </div>
+                    <!-- 路名 -->
+                    <input type="text" id="street" name="street" placeholder="路名" class="mt-2 block w-full px-4 py-2.5 border border-gray-200 rounded-lg shadow-sm focus:outline-none focus:ring-4 focus:ring-pink-300 focus:border-pink-300 sm:text-sm transition duration-200">
+                    <!-- 巷弄號碼 -->
+                    <div class="mt-2 grid grid-cols-2 gap-4">
+                        <input type="text" id="lane" name="lane" placeholder="巷弄 (選填)" class="block w-full px-4 py-2.5 border border-gray-200 rounded-lg shadow-sm focus:outline-none focus:ring-4 focus:ring-pink-300 focus:border-pink-300 sm:text-sm transition duration-200">
+                        <input type="text" id="number" name="number" placeholder="號碼 (選填)" class="block w-full px-4 py-2.5 border border-gray-200 rounded-lg shadow-sm focus:outline-none focus:ring-4 focus:ring-pink-300 focus:border-pink-300 sm:text-sm transition duration-200">
+                    </div>
+                </div>
+
+                <!-- 聯絡電話 -->
+                <div>
+                    <label for="phone" class="block text-sm font-medium text-gray-700">聯絡電話</label>
+                    <input type="tel" id="phone" name="phone" required class="mt-1 block w-full px-4 py-2.5 border border-gray-200 rounded-lg shadow-sm focus:outline-none focus:ring-4 focus:ring-pink-300 focus:border-pink-300 sm:text-sm transition duration-200">
+                </div>
+
+                <!-- Line ID -->
+                <div>
+                    <label for="lineId" class="block text-sm font-medium text-gray-700">Line ID</label>
+                    <input type="text" id="lineId" name="lineId" required class="mt-1 block w-full px-4 py-2.5 border border-gray-200 rounded-lg shadow-sm focus:outline-none focus:ring-4 focus:ring-pink-300 focus:border-pink-300 sm:text-sm transition duration-200">
+                </div>
+
+                <!-- 提交按鈕，使用了漸層背景和陰影 -->
+                <button type="submit" class="w-full flex justify-center py-3 px-4 border-2 border-transparent rounded-lg shadow-lg text-lg font-bold text-white bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98]">
+                    提交
+                </button>
+            </form>
+
+            <!-- 提示訊息 -->
+            <div id="statusMessage" class="mt-4 p-4 hidden text-sm font-bold rounded-lg transition-all duration-300">
+                感謝您的提交！
+            </div>
+        </div>
+
+        <!-- 顯示提交資料的區塊 -->
+        <div class="mt-8 max-w-2xl mx-auto bg-white bg-opacity-90 rounded-3xl shadow-2xl p-6 md:p-8 transform transition-all duration-300 hover:scale-[1.01] shadow-[0_20px_50px_rgba(153,255,235,0.7)]">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">已提交的同學資訊</h2>
+            <div class="flex justify-end mb-4">
+                <!-- 匯出按鈕，使用了綠色漸層背景和陰影 -->
+                <button onclick="exportToExcel()" class="py-2.5 px-6 border-2 border-transparent rounded-lg shadow-lg text-base font-medium text-white bg-gradient-to-r from-green-400 to-teal-500 hover:from-green-500 hover:to-teal-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-400 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98]">
+                    匯出為 Excel
+                </button>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gradient-to-r from-indigo-100 to-purple-100">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">姓名</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">學號</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">執業場所</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">聯絡地址</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">聯絡電話</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Line ID</th>
+                        </tr>
+                    </thead>
+                    <tbody id="contactTableBody" class="bg-white divide-y divide-gray-200">
+                        <!-- 資料將在這裡動態插入 -->
+                    </tbody>
+                </table>
+            </div>
+            <!-- 提醒訊息 -->
+            <p class="mt-4 text-sm text-gray-500">
+                <span class="font-bold">提醒：</span>這些資料僅暫存於此頁面，重新整理後將會清空。
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // 台灣縣市與區域資料
+        const addressData = {
+            "台北市": ["中正區", "大同區", "中山區", "松山區", "大安區", "萬華區", "信義區", "士林區", "北投區", "內湖區", "南港區", "文山區"],
+            "新北市": ["萬里區", "金山區", "板橋區", "汐止區", "深坑區", "石碇區", "瑞芳區", "平溪區", "雙溪區", "貢寮區", "新店區", "坪林區", "烏來區", "永和區", "中和區", "土城區", "三峽區", "樹林區", "鶯歌區", "三重區", "新莊區", "泰山區", "林口區", "蘆洲區", "五股區", "八里區", "淡水區", "三芝區", "石門區"],
+            "桃園市": ["中壢區", "平鎮區", "龍潭區", "楊梅區", "新屋區", "觀音區", "桃園區", "龜山區", "八德區", "大溪區", "復興區", "大園區", "蘆竹區"],
+            "新竹市": ["東區", "北區", "香山區"],
+            "新竹縣": ["竹北市", "竹東鎮", "新埔鎮", "關西鎮", "湖口鄉", "新豐鄉", "芎林鄉", "橫山鄉", "尖石鄉", "寶山鄉", "峨眉鄉", "五峰鄉"],
+            "苗栗縣": ["竹南鎮", "頭份市", "三灣鄉", "南庄鄉", "獅潭鄉", "後龍鎮", "通霄鎮", "苑裡鎮", "苗栗市", "造橋鄉", "頭屋鄉", "公館鄉", "大湖鄉", "泰安鄉", "銅鑼鄉", "三義鄉", "西湖鄉", "卓蘭鎮"],
+            "台中市": ["中區", "東區", "南區", "西區", "北區", "北屯區", "西屯區", "南屯區", "太平區", "大里區", "霧峰區", "烏日區", "豐原區", "后里區", "石岡區", "東勢區", "和平區", "新社區", "潭子區", "大雅區", "神岡區", "大肚區", "沙鹿區", "龍井區", "梧棲區", "清水區", "大甲區", "外埔區", "大安區"],
+            "彰化縣": ["彰化市", "芬園鄉", "花壇鄉", "秀水鄉", "鹿港鎮", "福興鄉", "線西鄉", "和美鎮", "伸港鄉", "員林市", "社頭鄉", "永靖鄉", "埔心鄉", "溪湖鎮", "大村鄉", "埔鹽鄉", "田中鎮", "北斗鎮", "田尾鄉", "埤頭鄉", "溪州鄉", "竹塘鄉", "二林鎮", "大城鄉", "芳苑鄉", "二水鄉"],
+            "南投縣": ["南投市", "中寮鄉", "草屯鎮", "國姓鄉", "埔里鎮", "仁愛鄉", "名間鄉", "集集鎮", "水里鄉", "魚池鄉", "信義鄉", "竹山鎮", "鹿谷鄉"],
+            "雲林縣": ["斗南鎮", "大埤鄉", "虎尾鎮", "土庫鎮", "褒忠鄉", "東勢鄉", "台西鄉", "崙背鄉", "麥寮鄉", "斗六市", "林內鄉", "古坑鄉", "莿桐鄉", "西螺鎮", "二崙鄉", "北港鎮", "水林鄉", "口湖鄉", "四湖鄉", "元長鄉"],
+            "嘉義市": ["東區", "西區"],
+            "嘉義縣": ["番路鄉", "梅山鄉", "竹崎鄉", "阿里山鄉", "中埔鄉", "大埔鄉", "水上鄉", "鹿草鄉", "太保市", "朴子市", "東石鄉", "六腳鄉", "新港鄉", "民雄鄉", "大林鎮", "溪口鄉", "義竹鄉", "布袋鎮"],
+            "台南市": ["中西區", "東區", "南區", "北區", "安平區", "安南區", "永康區", "歸仁區", "新化區", "左鎮區", "玉井區", "楠西區", "南化區", "仁德區", "關廟區", "龍崎區", "官田區", "麻豆區", "佳里區", "西港區", "七股區", "將軍區", "學甲區", "北門區", "新營區", "後壁區", "白河區", "東山區", "六甲區", "下營區", "柳營區", "鹽水區", "善化區", "大內區", "山上區", "新市區", "安定區"],
+            "高雄市": ["新興區", "前金區", "新興區", "鹽埕區", "鼓山區", "旗津區", "前鎮區", "三民區", "左營區", "楠梓區", "小港區", "苓雅區", "仁武區", "大社區", "岡山區", "路竹區", "阿蓮區", "田寮區", "燕巢區", "橋頭區", "梓官區", "彌陀區", "永安區", "湖內區", "鳳山區", "大寮區", "林園區", "鳥松區", "大樹區", "旗山區", "美濃區", "六龜區", "甲仙區", "杉林區", "內門區", "茂林區", "桃源區", "那瑪夏區"],
+            "屏東縣": ["屏東市", "潮州鎮", "東港鎮", "恆春鎮", "萬丹鄉", "長治鄉", "麟洛鄉", "九如鄉", "里港鄉", "鹽埔鄉", "高樹鄉", "萬巒鄉", "內埔鄉", "竹田鄉", "新埤鄉", "枋寮鄉", "三地門鄉", "霧台鄉", "瑪家鄉", "泰武鄉", "來義鄉", "春日鄉", "獅子鄉", "牡丹鄉", "車城鄉", "滿州鄉", "枋山鄉", "新園鄉", "崁頂鄉", "林邊鄉", "南州鄉", "佳冬鄉", "琉球鄉"],
+            "宜蘭縣": ["宜蘭市", "頭城鎮", "礁溪鄉", "壯圍鄉", "員山鄉", "羅東鎮", "三星鄉", "大同鄉", "五結鄉", "冬山鄉", "蘇澳鎮", "南澳鄉"],
+            "花蓮縣": ["花蓮市", "新城鄉", "秀林鄉", "吉安鄉", "壽豐鄉", "鳳林鎮", "光復鄉", "豐濱鄉", "瑞穗鄉", "萬榮鄉", "玉里鎮", "卓溪鄉", "富里鄉"],
+            "台東縣": ["台東市", "綠島鄉", "蘭嶼鄉", "延平鄉", "卑南鄉", "鹿野鄉", "關山鎮", "海端鄉", "池上鄉", "東河鄉", "成功鎮", "長濱鄉", "太麻里鄉", "金峰鄉", "大武鄉", "達仁鄉"],
+            "澎湖縣": ["馬公市", "西嶼鄉", "望安鄉", "七美鄉", "白沙鄉", "湖西鄉"],
+            "金門縣": ["金城鎮", "金湖鎮", "金沙鎮", "金寧鄉", "烈嶼鄉", "烏坵鄉"],
+            "連江縣": ["南竿鄉", "北竿鄉", "莒光鄉", "東引鄉"],
+            "基隆市": ["仁愛區", "信義區", "中正區", "中山區", "安樂區", "暖暖區", "七堵區"],
+        };
+
+        // 將聯絡人資料儲存在陣列中 (僅存在客戶端)
+        let contacts = [];
+
+        // 取得表單和表格元素
+        const contactForm = document.getElementById('contactForm');
+        const contactTableBody = document.getElementById('contactTableBody');
+        const statusMessage = document.getElementById('statusMessage');
+        const citySelect = document.getElementById('city');
+        const districtSelect = document.getElementById('district');
+
+        // 渲染聯絡人表格的函數
+        const renderContacts = () => {
+            // 清除現有的表格列
+            contactTableBody.innerHTML = '';
+            // 遍歷 contacts 陣列並為每個聯絡人建立一行
+            contacts.forEach(contact => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${contact.name}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${contact.studentId}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${contact.workplace}</td>
+                    <td class="px-6 py-4 whitespace-normal text-sm text-gray-500">${contact.address}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${contact.phone}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${contact.lineId}</td>
+                `;
+                contactTableBody.appendChild(row);
+            });
+        };
+
+        // 匯出為 Excel (CSV) 的函數
+        const exportToExcel = () => {
+            // 如果沒有資料，則不執行任何操作
+            if (contacts.length === 0) {
+                // 可以在此處顯示一個自定義的提示訊息，而不是使用 alert
+                statusMessage.textContent = '沒有資料可以匯出喔！';
+                statusMessage.className = 'mt-4 p-4 text-sm font-bold rounded-lg bg-yellow-200 text-yellow-800 transition-all duration-300';
+                setTimeout(() => {
+                    statusMessage.className = 'mt-4 p-4 hidden text-sm font-bold rounded-lg transition-all duration-300';
+                }, 3000);
+                return;
+            }
+
+            // CSV 標頭
+            const headers = ["姓名", "學號", "執業場所", "聯絡地址", "聯絡電話", "Line ID"];
+            let csvContent = headers.join(",") + "\n";
+
+            // 遍歷 contacts 陣列，將資料轉換為 CSV 格式
+            contacts.forEach(contact => {
+                const row = [contact.name, contact.studentId, contact.workplace, contact.address, contact.phone, contact.lineId]
+                    .map(item => `"${item || ''}"`) // 將每個項目用雙引號括起來，並處理空值
+                    .join(",");
+                csvContent += row + "\n";
+            });
+
+            // 創建一個 Blob 物件，並設置其 MIME 類型為 CSV
+            const blob = new Blob([new Uint8Array([0xEF, 0xBB, 0xBF]), csvContent], { type: 'text/csv;charset=utf-8;' });
+
+            // 創建一個下載連結
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = '同學會聯絡資訊.csv'; // 設定下載的檔案名稱
+
+            // 將連結添加到 DOM 中並模擬點擊
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link); // 點擊後移除連結
+        };
+
+        // 處理表單提交
+        contactForm.addEventListener('submit', (event) => {
+            // 阻止預設的表單提交行為
+            event.preventDefault();
+
+            // 從表單輸入中取得值
+            const name = document.getElementById('name').value;
+            const studentId = document.getElementById('studentId').value;
+            const workplace = document.getElementById('workplace').value;
+            const phone = document.getElementById('phone').value;
+            const lineId = document.getElementById('lineId').value;
+            const city = citySelect.value;
+            const district = districtSelect.value;
+            const street = document.getElementById('street').value;
+            const lane = document.getElementById('lane').value;
+            const number = document.getElementById('number').value;
+
+            // 簡單的驗證，確保所有必填欄位都已填寫
+            if (!name || !studentId || !workplace || !phone || !lineId) {
+                console.error("請填寫所有必填欄位！");
+                statusMessage.textContent = '請填寫所有必填欄位！';
+                statusMessage.className = 'mt-4 p-4 text-sm font-bold rounded-lg bg-red-200 text-red-800 transition-all duration-300';
+                // 讓提示訊息在3秒後自動消失
+                setTimeout(() => {
+                    statusMessage.className = 'mt-4 p-4 hidden text-sm font-bold rounded-lg transition-all duration-300';
+                }, 3000);
+                return;
+            }
+            
+            // 組合地址，處理空值
+            let address = '';
+            if (city || district || street || lane || number) {
+                address = `${city || ''}${district || ''}${street || ''}${lane ? lane + '巷' : ''}${number ? number + '號' : ''}`;
+            }
+
+            // 創建一個新的聯絡人物件
+            const newContact = {
+                name,
+                studentId,
+                workplace,
+                address,
+                phone,
+                lineId
+            };
+
+            // 將新的聯絡人添加到陣列中
+            contacts.push(newContact);
+
+            // 渲染更新後的表格
+            renderContacts();
+
+            // 顯示成功訊息
+            statusMessage.textContent = '感謝您的提交！';
+            statusMessage.className = 'mt-4 p-4 text-sm font-bold rounded-lg bg-green-200 text-green-800 transition-all duration-300';
+            // 讓提示訊息在3秒後自動消失
+            setTimeout(() => {
+                statusMessage.className = 'mt-4 p-4 hidden text-sm font-bold rounded-lg transition-all duration-300';
+            }, 3000);
+
+            // 清空表單欄位
+            contactForm.reset();
+            populateCities(); // 重置縣市下拉選單
+            districtSelect.innerHTML = '<option value="">請選擇區域</option>'; // 重置區域下拉選單
+        });
+
+        // 填充縣市下拉選單的函數
+        const populateCities = () => {
+            citySelect.innerHTML = '<option value="">請選擇縣市</option>'; // 清除並重置
+            for (const city in addressData) {
+                const option = document.createElement('option');
+                option.value = city;
+                option.textContent = city;
+                citySelect.appendChild(option);
+            }
+        };
+
+        // 監聽縣市下拉選單的變化，並更新區域下拉選單
+        citySelect.addEventListener('change', () => {
+            districtSelect.innerHTML = '<option value="">請選擇區域</option>'; // 重置區域選單
+            const selectedCity = citySelect.value;
+            if (selectedCity) {
+                addressData[selectedCity].forEach(district => {
+                    const option = document.createElement('option');
+                    option.value = district;
+                    option.textContent = district;
+                    districtSelect.appendChild(option);
+                });
+            }
+        });
+
+        // 聯絡人表格的初始渲染 (一開始是空的)
+        renderContacts();
+        populateCities(); // 在頁面載入時填充縣市選單
+    </script>
+</body>
+</html>
